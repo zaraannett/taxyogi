@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step-Up Basis &amp; the Design of Inherited Wealth — TaxYogi</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── post-specific layout ── */
+    .post-window {
+      position: absolute;
+      top: 20px; left: 20px; right: 20px; bottom: 20px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.42);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-body-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .post-body-scroll::-webkit-scrollbar              { width: 16px; }
+    .post-body-scroll::-webkit-scrollbar-track {
+      background-image: repeating-conic-gradient(#aaaaaa 0% 25%, #d8d8d8 0% 50%);
+      background-size: 4px 4px;
+      border-left: 1.5px solid var(--black);
+    }
+    .post-body-scroll::-webkit-scrollbar-thumb { background: var(--white); border: 1.5px solid var(--black); }
+    .post-body-scroll::-webkit-scrollbar-button:single-button {
+      background: var(--white); border: 1px solid var(--black);
+      display: block; height: 16px;
+      background-position: center; background-repeat: no-repeat;
+    }
+    .post-body-scroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='5'%3E%3Cpath d='M3.5 0L7 5H0Z' fill='%230c0c0c'/%3E%3C/svg%3E");
+    }
+    .post-body-scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='5'%3E%3Cpath d='M3.5 5L0 0H7Z' fill='%230c0c0c'/%3E%3C/svg%3E");
+    }
+
+    /* memo has its own yellowed bg */
+    .memo-paper {
+      min-height: 100%;
+      position: relative;
+    }
+
+    /* post footer nav */
+    .post-footer {
+      border-top: 1.5px solid var(--black);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      flex-shrink: 0;
+    }
+    .post-footer a {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--black);
+      padding: 2px 8px;
+      border: 1px solid transparent;
+    }
+    .post-footer a:hover {
+      border-color: var(--black);
+    }
+
+    /* tags at end of post */
+    .post-tags {
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(0,0,0,0.3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .post-tags-label {
+      font-family: var(--font-type);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.45);
+      margin-right: 4px;
+    }
+    .post-tag {
+      font-family: var(--font-type);
+      font-size: 11px;
+      border: 1px solid rgba(0,0,0,0.3);
+      padding: 0 6px;
+      color: rgba(0,0,0,0.55);
+      letter-spacing: 0.5px;
+    }
+
+    /* inline rule cite */
+    .cite {
+      font-size: 11px;
+      vertical-align: super;
+      font-family: var(--font-type);
+      color: rgba(0,0,0,0.5);
+    }
+
+    /* drop cap */
+    .drop-cap::first-letter {
+      font-family: var(--font-fell);
+      font-size: 3.8em;
+      line-height: 0.75;
+      float: left;
+      margin-right: 4px;
+      margin-top: 2px;
+      font-weight: bold;
+    }
+
+    /* image placeholder (for in-post figures) */
+    .post-figure {
+      margin: 20px 0 20px 60px;
+      border: 1.5px solid rgba(0,0,0,0.35);
+      background: #ebe8dc;
+      text-align: center;
+      padding: 0;
+      position: relative;
+    }
+    .post-figure svg { display: block; margin: 0 auto; }
+    .post-figure figcaption {
+      font-family: var(--font-type);
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+      color: rgba(0,0,0,0.5);
+      padding: 4px 10px;
+      border-top: 1px solid rgba(0,0,0,0.15);
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ MENU BAR ═══════════════════════════════════════════ -->
+<nav class="menu-bar" role="navigation" aria-label="Site navigation">
+  <div class="menu-bar-left">
+    <div class="menu-apple" aria-hidden="true">
+      <svg class="apple-icon" width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 0 C8 1 8 2.5 9 3.5 C10 2.5 10.5 1 9 0Z" fill="#0c0c0c"/>
+        <path d="M6.5 3 C3 3 1 5.5 1 8.5 C1 11.5 3 14 5 14 C5.8 14 6.5 13.5 7.5 13.5 C8.5 13.5 9 14 10 14 C12 14 13 11.5 13 8.5 C13 5.5 10.5 3 6.5 3Z" fill="#0c0c0c"/>
+      </svg>
+    </div>
+    <span class="menu-logo">TAXYOGI</span>
+    <div class="menu-nav">
+      <a href="index.html">TaxYogi</a>
+      <a href="writing.html" class="active">Writing</a>
+      <a href="papers.html">Papers</a>
+      <a href="about.html">About</a>
+      <a href="#" class="search-item" aria-disabled="true" tabindex="-1">Search</a>
+    </div>
+  </div>
+  <div class="menu-bar-right">
+    <span class="menu-clock" id="clock">12:00 PM</span>
+  </div>
+</nav>
+
+
+<!-- ═══ DESKTOP ════════════════════════════════════════════ -->
+<div class="page-desktop">
+
+  <article class="post-window active mac-window" role="main" aria-label="Post: Step-Up Basis">
+
+    <!-- Title bar -->
+    <div class="titlebar" aria-hidden="true">
+      <div class="tb-left">
+        <a href="writing.html" class="win-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:9px;" aria-label="Back to Writing">&#9664;</a>
+        <span class="win-btn"></span>
+      </div>
+      <span class="titlebar-title">Step-Up Basis &amp; the Design of Inherited Wealth</span>
+      <div class="tb-right">
+        <span class="win-btn"></span>
+      </div>
+    </div>
+
+    <!-- Scrollable memo body -->
+    <div class="post-body-scroll">
+      <div class="memo-paper">
+
+        <!-- Rubber stamp -->
+        <div class="memo-stamp" aria-hidden="true">DRAFT</div>
+
+        <!-- Masthead -->
+        <div class="memo-masthead" aria-label="Internal memo header">
+          TAXYOGI &nbsp;/&nbsp; INTERNAL MEMORANDUM
+        </div>
+
+        <!-- Memo fields -->
+        <div class="memo-fields" role="group" aria-label="Memo fields">
+          <div class="memo-field-row">
+            <span class="memo-field-key">To:</span>
+            <span class="memo-field-val">The Curious Reader</span>
+          </div>
+          <div class="memo-field-row">
+            <span class="memo-field-key">From:</span>
+            <span class="memo-field-val">T. Yogi, J.D., LL.M.</span>
+          </div>
+          <div class="memo-field-row">
+            <span class="memo-field-key">Date:</span>
+            <span class="memo-field-val">April 14, 2025</span>
+          </div>
+          <div class="memo-field-row">
+            <span class="memo-field-key">Re:</span>
+            <span class="memo-field-val">Step-Up in Basis; IRC §1014; The Visual Rhetoric of Wealth Transfer</span>
+          </div>
+          <div class="memo-field-row">
+            <span class="memo-field-key">Topic:</span>
+            <span class="memo-field-val">Crossover — Tax Law / Design</span>
+          </div>
+        </div>
+
+        <hr class="memo-rule" aria-hidden="true">
+
+        <!-- Body -->
+        <div class="memo-body">
+
+          <p class="drop-cap" style="position:relative;">
+            <span class="margin-note" aria-hidden="true">§1014(a)</span>
+            When a taxpayer inherits property, its tax basis — the number from which gain
+            or loss is measured on a future sale — is "stepped up" to the fair market value
+            at the date of the decedent's death. The gain that accrued during the decedent's
+            lifetime disappears entirely. This is the step-up in basis under
+            IRC §1014,<span class="cite">[1]</span> and it is one of the most consequential
+            — and least discussed — provisions in the Internal Revenue Code.
+          </p>
+
+          <p style="position:relative;">
+            <span class="margin-note" aria-hidden="true">the math</span>
+            Here is a simple example. Your parent bought Apple stock in 1990 for
+            $10,000. At death in 2025, it is worth $2,000,000. Under §1014, your basis
+            in the inherited shares is $2,000,000. If you sell immediately, you owe
+            no capital gains tax on the $1,990,000 appreciation. The unrealized gain
+            — a number that grew, compounded, and aged across 35 years — is
+            simply erased.
+          </p>
+
+          <!-- In-post figure -->
+          <figure class="post-figure" aria-label="Diagram: basis step-up illustration">
+            <svg width="320" height="110" viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+              <!-- timeline axis -->
+              <line x1="20" y1="90" x2="300" y2="90" stroke="#0c0c0c" stroke-width="1.5"/>
+              <!-- year labels -->
+              <text x="20"  y="104" font-family="Special Elite, Courier New" font-size="10" fill="#333">1990</text>
+              <text x="148" y="104" font-family="Special Elite, Courier New" font-size="10" fill="#333">DEATH</text>
+              <text x="258" y="104" font-family="Special Elite, Courier New" font-size="10" fill="#333">SALE</text>
+              <!-- cost basis line -->
+              <line x1="30" y1="80" x2="170" y2="80" stroke="#0c0c0c" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- growth line -->
+              <path d="M30 80 Q80 70 170 20" fill="none" stroke="#0c0c0c" stroke-width="1.5"/>
+              <!-- step-up marker -->
+              <line x1="170" y1="20" x2="170" y2="90" stroke="#0c0c0c" stroke-width="1" stroke-dasharray="2,2"/>
+              <circle cx="170" cy="20" r="3" fill="#0c0c0c"/>
+              <!-- erased gain annotation -->
+              <path d="M60 40 Q115 35 162 22" fill="none" stroke="#444" stroke-width="0.75"/>
+              <text x="18" y="38" font-family="Special Elite, Courier New" font-size="9" fill="#555">$1.99M</text>
+              <text x="18" y="49" font-family="Special Elite, Courier New" font-size="9" fill="#555">gain erased</text>
+              <!-- new basis line -->
+              <line x1="170" y1="20" x2="270" y2="20" stroke="#0c0c0c" stroke-width="1.5"/>
+              <text x="196" y="14" font-family="Special Elite, Courier New" font-size="9" fill="#333">new basis</text>
+              <!-- tick marks -->
+              <line x1="30"  y1="87" x2="30"  y2="93" stroke="#0c0c0c" stroke-width="1"/>
+              <line x1="170" y1="87" x2="170" y2="93" stroke="#0c0c0c" stroke-width="1"/>
+              <line x1="270" y1="87" x2="270" y2="93" stroke="#0c0c0c" stroke-width="1"/>
+            </svg>
+            <figcaption>Fig. 1 — Schematic of basis step-up at death under IRC §1014. The unrealized gain
+            (dashed region) disappears at the moment of transfer.</figcaption>
+          </figure>
+
+          <p style="position:relative;">
+            <span class="margin-note" aria-hidden="true">who benefits</span>
+            The distributional consequences are stark. Step-up primarily benefits
+            holders of highly appreciated assets — securities portfolios, real estate,
+            closely held businesses. These are, overwhelmingly, wealthy households.
+            A 2019 Urban-Brookings analysis estimated that §1014 costs the Treasury
+            approximately $40–50 billion annually in foregone revenue. The Congressional
+            Budget Office has placed the figure higher.
+          </p>
+
+          <p style="position:relative;">
+            <span class="margin-note" aria-hidden="true">design?</span>
+            But I want to talk about something adjacent to the economics: the
+            <em>design</em> of this rule. Not graphic design — the architecture of it.
+            The way §1014 is structured reflects a set of choices about what is
+            visible in the tax system and what is made to disappear. Unrealized
+            appreciation is, in a literal sense, made invisible at the moment of
+            maximum consequence.
+          </p>
+
+          <p>
+            This invisibility is not accidental. It has a visual grammar. Estate
+            planning documents — wills, trust instruments, portability elections —
+            are typographically complex, ceremonially formatted, and dense. They use
+            visual weight and form to confer legitimacy on transactions that, viewed
+            neutrally, involve the erasure of taxable events. The form performs the
+            function: the gravity of the document makes the disappearance of gain
+            seem like a natural, even dignified, outcome.
+          </p>
+
+          <p style="position:relative;">
+            <span class="margin-note" aria-hidden="true">cf. Zucman</span>
+            Compare this to how the IRS formats its own guidance on §1014 — the
+            instructions to Form 8971 (basis reporting by estates), for instance.
+            Plain bureaucratic type. No ceremony. The visual register signals that
+            this is procedural rather than political. But the numbers in those boxes
+            represent a decision — made decades ago and repeatedly reaffirmed — about
+            which gains count and which do not.
+          </p>
+
+          <p>
+            I am not arguing here for repeal. There are reasonable arguments in
+            both directions, and the administrative complexity of a carryover basis
+            regime is real.<span class="cite">[2]</span> What I am arguing is that we
+            should read these documents like designers: ask what the form is doing,
+            not just what it says. The layout of an estate plan is an argument. The
+            arrangement of §1014 is a choice. And choices can be revised.
+          </p>
+
+          <p style="position:relative;">
+            <span class="margin-note" aria-hidden="true">coda</span>
+            In the meantime: if you are advising clients on inherited property,
+            make sure they understand what they have. The step-up is a gift from
+            the Code. It is worth knowing, precisely, what it erased.
+          </p>
+
+          <!-- Footnotes -->
+          <div style="margin-top:28px; padding-top:10px; border-top:1px solid rgba(0,0,0,0.2);">
+            <p style="font-family:var(--font-type);font-size:10.5px;line-height:1.6;color:rgba(0,0,0,0.6);">
+              [1]&nbsp; IRC §1014(a)(1). Note that §1014(e) limits step-up where appreciated
+              property is gifted to the decedent within one year of death and then
+              returned to the donor — the so-called "death-bed gift" rule.
+            </p>
+            <p style="font-family:var(--font-type);font-size:10.5px;line-height:1.6;color:rgba(0,0,0,0.6);margin-top:4px;">
+              [2]&nbsp; Congress experimented with carryover basis briefly after the Tax Reform
+              Act of 1976. It was a disaster. The record-keeping requirements were
+              unworkable, and the provision was retroactively repealed in 1980.
+            </p>
+          </div>
+
+          <!-- Tags -->
+          <div class="post-tags" aria-label="Post tags">
+            <span class="post-tags-label">Filed under:</span>
+            <span class="post-tag">§1014</span>
+            <span class="post-tag">Estate Planning</span>
+            <span class="post-tag">Basis</span>
+            <span class="post-tag">Capital Gains</span>
+            <span class="post-tag">Design</span>
+            <span class="post-tag">Crossover</span>
+          </div>
+
+        </div><!-- /memo-body -->
+
+      </div><!-- /memo-paper -->
+    </div><!-- /post-body-scroll -->
+
+    <!-- Footer nav -->
+    <div class="post-footer" aria-label="Post navigation">
+      <a href="writing.html">&#8592;&nbsp;Back to Writing</a>
+      <span style="font-family:var(--font-ui);font-size:13px;color:var(--gray-mid);">
+        April 14, 2025 &nbsp;|&nbsp; Crossover
+      </span>
+      <a href="#">Next Post&nbsp;&#8594;</a>
+    </div>
+
+  </article>
+
+</div><!-- /page-desktop -->
+
+
+<script>
+(function () {
+  function tick() {
+    var now = new Date(), h = now.getHours(),
+        m = now.getMinutes().toString().padStart(2,'0'),
+        ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    var el = document.getElementById('clock');
+    if (el) el.textContent = h + ':' + m + ' ' + ap;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+
+</body>
+</html>

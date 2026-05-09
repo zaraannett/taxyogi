@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — TaxYogi</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Two-column scrapbook layout inside the window */
+    .scrapbook {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* Left column: photo + quick facts */
+    .scrap-left {
+      flex: 0 0 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Photo placeholder */
+    .photo-frame {
+      width: 140px;
+      height: 172px;
+      border: 2px solid var(--black);
+      background: #e8e4d6;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .photo-frame svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .photo-caption {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-align: center;
+      color: var(--gray-mid);
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* Right column: bio text */
+    .scrap-right { flex: 1; }
+
+    /* Pull-quote / decorative */
+    .pull-quote {
+      font-family: var(--font-fell);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #2a1a0e;
+      border-left: 3px solid var(--black);
+      padding: 6px 0 6px 12px;
+      margin: 14px 0;
+    }
+
+    /* Fun fact block */
+    .fact-box {
+      border: 1.5px solid var(--black);
+      padding: 8px 10px;
+      background: #f5f0e4;
+    }
+    .fact-box-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .fact-list {
+      list-style: none;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+    .fact-list li::before {
+      content: '> ';
+      font-family: var(--font-ui);
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 10px 0;
+      position: relative;
+      padding-left: 16px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 3px; top: 6px; bottom: 6px;
+      width: 1.5px;
+      background: var(--black);
+    }
+    .timeline li {
+      position: relative;
+      padding-bottom: 10px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -16px; top: 5px;
+      width: 7px; height: 7px;
+      border: 1.5px solid var(--black);
+      background: var(--white);
+    }
+    .timeline-year {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Sticky note decoration */
+    .sticky {
+      background: #f0ede0;
+      border: 1px solid #c8c0a0;
+      padding: 8px 10px;
+      font-family: var(--font-type);
+      font-size: 12px;
+      line-height: 1.6;
+      transform: rotate(-1.2deg);
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+      max-width: 160px;
+      margin-top: 4px;
+    }
+
+    /* contact section */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      padding: 3px 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-label {
+      min-width: 70px;
+      color: var(--gray-mid);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .contact-row a { color: var(--black); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ MENU BAR ═══════════════════════════════════════════ -->
+<nav class="menu-bar" role="navigation" aria-label="Site navigation">
+  <div class="menu-bar-left">
+    <div class="menu-apple" aria-hidden="true">
+      <svg class="apple-icon" width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 0 C8 1 8 2.5 9 3.5 C10 2.5 10.5 1 9 0Z" fill="#0c0c0c"/>
+        <path d="M6.5 3 C3 3 1 5.5 1 8.5 C1 11.5 3 14 5 14 C5.8 14 6.5 13.5 7.5 13.5 C8.5 13.5 9 14 10 14 C12 14 13 11.5 13 8.5 C13 5.5 10.5 3 6.5 3Z" fill="#0c0c0c"/>
+      </svg>
+    </div>
+    <span class="menu-logo">TAXYOGI</span>
+    <div class="menu-nav">
+      <a href="index.html">TaxYogi</a>
+      <a href="writing.html">Writing</a>
+      <a href="papers.html">Papers</a>
+      <a href="about.html" class="active">About</a>
+      <a href="#" class="search-item" aria-disabled="true" tabindex="-1">Search</a>
+    </div>
+  </div>
+  <div class="menu-bar-right">
+    <span class="menu-clock" id="clock">12:00 PM</span>
+  </div>
+</nav>
+
+
+<!-- ═══ DESKTOP ════════════════════════════════════════════ -->
+<div class="page-desktop">
+
+  <article class="page-window active mac-window" role="main" aria-label="About TaxYogi">
+
+    <!-- Title bar -->
+    <div class="titlebar" aria-hidden="true">
+      <div class="tb-left">
+        <a href="index.html" class="win-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:9px;" aria-label="Back to desktop">&#9664;</a>
+        <span class="win-btn"></span>
+      </div>
+      <span class="titlebar-title">About — T. Yogi</span>
+      <div class="tb-right">
+        <span class="win-btn"></span>
+      </div>
+    </div>
+
+    <!-- Window body -->
+    <div class="window-body">
+
+      <div class="scrapbook">
+
+        <!-- ── Left column ──────────────────────────── -->
+        <div class="scrap-left">
+
+          <!-- Photo -->
+          <div>
+            <div class="photo-frame" role="img" aria-label="Placeholder portrait photograph">
+              <!-- scanned photo look: cross lines + noise -->
+              <svg viewBox="0 0 140 172" xmlns="http://www.w3.org/2000/svg">
+                <rect width="140" height="172" fill="#e4e0d4"/>
+                <!-- scan lines -->
+                <rect x="0" y="0" width="140" height="172"
+                  fill="url(#scanlines)" opacity="0.25"/>
+                <defs>
+                  <pattern id="scanlines" x="0" y="0" width="1" height="3" patternUnits="userSpaceOnUse">
+                    <rect width="1" height="1" fill="#000" opacity="0.5"/>
+                  </pattern>
+                </defs>
+                <!-- silhouette figure -->
+                <ellipse cx="70" cy="58" rx="22" ry="25" fill="#c0bbb0"/>
+                <path d="M30 172 Q40 110 70 105 Q100 110 110 172Z" fill="#c0bbb0"/>
+                <!-- placeholder X -->
+                <line x1="4" y1="4" x2="136" y2="168" stroke="#bbb" stroke-width="1" opacity="0.5"/>
+                <line x1="136" y1="4" x2="4" y2="168" stroke="#bbb" stroke-width="1" opacity="0.5"/>
+                <!-- label -->
+                <text x="70" y="162" text-anchor="middle"
+                  font-family="VT323, monospace" font-size="11" fill="#999">[ photo ]</text>
+              </svg>
+            </div>
+            <p class="photo-caption">New York City, 2024</p>
+          </div>
+
+          <!-- Quick facts box -->
+          <div class="fact-box">
+            <p class="fact-box-title">Quick Facts</p>
+            <ul class="fact-list">
+              <li>Tax attorney</li>
+              <li>Graphic designer</li>
+              <li>New York, NY</li>
+              <li>J.D. Columbia Law</li>
+              <li>LL.M. NYU Tax</li>
+              <li>Est. 2018</li>
+            </ul>
+          </div>
+
+          <!-- Sticky note -->
+          <div class="sticky" aria-hidden="true">
+            "The tax code is a design problem."
+          </div>
+
+        </div>
+
+        <!-- ── Right column ─────────────────────────── -->
+        <div class="scrap-right">
+
+          <div class="about-name">T. Yogi, J.D., LL.M.</div>
+          <div class="about-title-line">Tax Counsel &amp; Graphic Designer · New York</div>
+
+          <div class="about-body">
+            <p>I am a tax attorney at a mid-size New York City firm where I advise
+            private clients, family offices, and closely held businesses on federal and
+            state income tax, partnership taxation, and estate planning.</p>
+
+            <p>I also make things. Posters, typefaces, editorial layouts, zines. Trained
+            in law, apprenticed in print shops. I've been running a small design practice
+            on the side since 2019 — mostly for clients in the arts and nonprofit space.</p>
+          </div>
+
+          <blockquote class="pull-quote">
+            "Tax law is the most precise and most dishonest language the state has
+            ever invented. Design is the opposite: imprecise, but rarely dishonest."
+          </blockquote>
+
+          <div class="about-body">
+            <p>This site is where those two practices meet. I write about tax law in
+            plain English, about design history, and sometimes about the strange places
+            both disciplines converge — the aesthetics of disclosure documents, the
+            typography of the Federal Register, the visual grammar of forms.</p>
+          </div>
+
+          <!-- Timeline -->
+          <hr class="about-divider">
+          <p style="font-family:var(--font-ui);font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gray-mid);margin-bottom:8px;">Timeline</p>
+
+          <ul class="timeline" role="list">
+            <li>
+              <span class="timeline-year">2024</span><br>
+              Senior Associate, [Firm Name], New York
+            </li>
+            <li>
+              <span class="timeline-year">2021</span><br>
+              LL.M. in Taxation — NYU School of Law
+            </li>
+            <li>
+              <span class="timeline-year">2019</span><br>
+              Associate at [Firm Name] · launched TaxYogi design practice
+            </li>
+            <li>
+              <span class="timeline-year">2018</span><br>
+              J.D. — Columbia Law School
+            </li>
+            <li>
+              <span class="timeline-year">2015</span><br>
+              B.A. Economics &amp; Visual Arts — [University]
+            </li>
+          </ul>
+
+          <!-- Tags -->
+          <hr class="about-divider">
+          <div class="about-tags" role="list" aria-label="Areas of practice">
+            <span class="tag" role="listitem">Partnership Tax</span>
+            <span class="tag" role="listitem">Estate Planning</span>
+            <span class="tag" role="listitem">Tax-Exempt Orgs</span>
+            <span class="tag" role="listitem">Graphic Design</span>
+            <span class="tag" role="listitem">Typography</span>
+            <span class="tag" role="listitem">Zines</span>
+            <span class="tag" role="listitem">NYC</span>
+          </div>
+
+          <!-- Contact -->
+          <hr class="about-divider">
+          <p style="font-family:var(--font-ui);font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gray-mid);margin-bottom:8px;">Contact</p>
+
+          <div>
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a href="mailto:hello@taxyogi.com">hello@taxyogi.com</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">LinkedIn</span>
+              <a href="#">/in/taxyogi</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Location</span>
+              <span>New York City, NY</span>
+            </div>
+          </div>
+
+        </div><!-- /scrap-right -->
+
+      </div><!-- /scrapbook -->
+
+    </div><!-- /window-body -->
+
+  </article>
+
+</div><!-- /page-desktop -->
+
+
+<script>
+(function () {
+  function tick() {
+    var now = new Date(), h = now.getHours(),
+        m = now.getMinutes().toString().padStart(2,'0'),
+        ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    var el = document.getElementById('clock');
+    if (el) el.textContent = h + ':' + m + ' ' + ap;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+
+</body>
+</html>
